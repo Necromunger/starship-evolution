@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Starship Evolution</title>
+    <link rel="icon" href="/mark.svg" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <img src="/mark.svg" alt="" /><span>Starship <b>Evolution</b></span>
+      </div>
+      <nav>
+        <button data-page="arena" class="current"><i data-icon="Crosshair"></i>Arena</button>
+        <button data-page="designer"><i data-icon="Box"></i>Shipyard</button>
+        <button data-page="evolve"><i data-icon="Dna"></i>Evolution</button>
+      </nav>
+      <div class="actions">
+        <button class="outline" data-page="batch" title="Run batch">
+          <i data-icon="Layers"></i><span>Run batch</span>
+        </button>
+        <button data-page="settings" title="Settings"><i data-icon="Settings"></i></button>
+      </div>
+    </header>
+    <main>
+      <canvas id="sky"></canvas>
+      <canvas id="arena" aria-label="3D ship duel. Drag to orbit and scroll to zoom."></canvas>
+      <div class="hud">
+        <div id="ships"></div>
+        <div id="timer">
+          <div><span id="status">Live</span><span id="duel"></span></div>
+          <strong id="time">00:00</strong>
+        </div>
+        <div id="result" class="panel" hidden></div>
+        <div id="telemetry" class="panel" hidden></div>
+        <button id="stats" class="panel" title="Live telemetry">
+          <i data-icon="Activity"></i><span>Telemetry</span><i data-icon="ChevronUp"></i>
+        </button>
+        <div id="controls" class="panel">
+          <button id="reset" title="Restart duel (R)"><i data-icon="RotateCcw"></i></button>
+          <button id="play" title="Pause (Space)"><i data-icon="Pause"></i></button>
+          <button id="step" title="Step forward one frame"><i data-icon="StepForward"></i></button>
+          <div class="sep"></div>
+          <div class="speeds" role="group" aria-label="Simulation speed">
+            <button data-speed=".5">0.5×</button>
+            <button data-speed="1" class="active">1×</button>
+            <button data-speed="2">2×</button>
+            <button data-speed="4">4×</button>
+            <button data-speed="8">8×</button>
+            <button data-speed="16">16×</button>
+            <button data-speed="32">32×</button>
+          </div>
+          <div class="sep"></div>
+          <button id="camera" title="Camera view">
+            <i data-icon="Video"></i><span>Auto</span><i data-icon="ChevronUp"></i>
+          </button>
+          <div id="modes" class="panel" hidden></div>
+        </div>
+        <div class="panel" id="tools">
+          <button id="grid" class="on" title="Toggle reference grid (G)"><i data-icon="Grid2x2"></i></button>
+          <button id="focus" title="Recenter camera (F)"><i data-icon="Scan"></i></button>
+          <button id="full" title="Fullscreen"><i data-icon="Maximize"></i></button>
+        </div>
+      </div>
+      <div id="overlay" hidden>
+        <section class="panel" id="dialog" aria-label="Experiment controls"></section>
+      </div>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
