@@ -28,6 +28,8 @@ The simulation uses 60 fixed ticks per second. Ballistic segments and guided mis
 
 ## Optional controls
 
+- Choose **0.5×, 1×, 2×, 4×, 8×, 16× or 32×** during a fight. The same speed applies to the pause between generations. Physics still runs at 60 ticks per simulated second. At high speeds, scoring splits across up to four workers. Each generation still waits for all 64 evaluations, so actual throughput depends on the CPU.
+
 - **Auto** follows the action with a stable world orientation. Color trails trace the ships' centers. **Fixed** shows the entire arena. **A → B** and **B → A** look down the line between the ships. Drag to orbit and scroll to zoom.
 - **Telemetry** shows path length, speed, current acceleration, projected area and weapon effectiveness. Accuracy belongs to the shooter.
 - **Shipyard** changes hulls, ratios, mount faces and thruster positions. Applying changes starts a new lineage. **Run batch** repeats a fixed matchup without breeding and reports the fraction of simulation ticks when the hulls required contact resolution.

@@ -851,10 +851,12 @@ progress {
   #controls .speeds + .sep {
     display: none;
   }
-  #tools, #stats {
+  #tools,
+  #stats {
     bottom: 110px;
   }
-  #telemetry, #result {
+  #telemetry,
+  #result {
     bottom: 164px;
   }
 }

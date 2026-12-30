@@ -1,7 +1,7 @@
 import './style.css'
 import { design, fitWeapon, battle, step, DT, nameOf, presets } from './sim.js'
 import { createView } from './view.js'
-import { generation, selectSurvivors } from './experiments.js'
+import { generation, populationSize, selectSurvivors } from './experiments.js'
 import {
   $,
   all,
@@ -53,11 +53,13 @@ function breed() {
   const scores = []
   while (breeders.length > groups) breeders.pop().terminate()
   for (let group = 0; group < groups; group++) {
-    const engine = (breeders[group] ??= new Worker(new URL('./worker.js', import.meta.url), { type: 'module' }))
+    const engine = (breeders[group] ??= new Worker(new URL('./worker.js', import.meta.url), {
+      type: 'module',
+    }))
     engine.onmessage = ({ data }) => {
       if (data.request !== request || selection) return
       scores.push(...data.scores)
-      if (scores.length === 8) selection = selectSurvivors(scores)
+      if (scores.length === populationSize) selection = selectSurvivors(scores)
     }
     engine.onerror = () => {
       if (request !== id || selection) return
@@ -157,7 +159,11 @@ function frame(now) {
         ? 'Selecting survivors…'
         : paused
           ? 'Paused · Gen ' + (gen + 1) + ' ready'
-          : 'Gen ' + (gen + 1) + ' · ' + next + (speed >= 4 ? '' : ' in ' + Math.ceil((generationDelay - finished) / speed) + 's')
+          : 'Gen ' +
+            (gen + 1) +
+            ' · ' +
+            next +
+            (speed >= 4 ? '' : ' in ' + Math.ceil((generationDelay - finished) / speed) + 's')
     }
     if (!showEvolution && !$('#telemetry').hidden && now - lastStats > 100) {
       $('#telemetry').innerHTML = telemetry(b)

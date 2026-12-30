@@ -16,7 +16,7 @@ import {
   weaponCost,
   WEAPON_BUDGET,
 } from '../src/sim.js'
-import { trials, generation } from '../src/experiments.js'
+import { trials, generation, evaluateGroup, selectSurvivors } from '../src/experiments.js'
 
 const v = (...xyz) => new Vector3(...xyz)
 const close = (a, b) => assert.ok(Math.abs(a - b) < 1e-7, a + ' != ' + b)
@@ -132,7 +132,8 @@ test('seeds reproduce a generation with inherited controllers, equal budgets and
   const pair = standard()
   const job = { pair, seed: 1, roll: true }
   const result = generation(job)
-  assert.deepEqual(generation(job), result)
+  const scores = [3, 1, 2, 0].flatMap((group) => evaluateGroup({ ...job, group, groups: 4 }))
+  assert.deepEqual(selectSurvivors(scores), result)
   assert.deepEqual(pair, standard())
   assert.equal(result.ranked.length, 8)
   assert.ok(result.ranked.every((r) => weaponCost(r.d) === WEAPON_BUDGET))
@@ -151,7 +152,8 @@ test('seeds reproduce a generation with inherited controllers, equal budgets and
 test('live populations move, stay in bounds and continue to evolve', () => {
   let pair = standard()
   const seen = new Set()
-  let contacts = 0, ticks = 0
+  let contacts = 0,
+    ticks = 0
   for (let seed = 1; seed <= 13; seed += 2) {
     const b = battle(pair, seed)
     while (b.result === null) {

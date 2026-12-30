@@ -2,6 +2,8 @@ import { battle, DT, step, presets, rng, fitWeapon, weapons } from './sim.js'
 
 import { breedFlight } from './flight.js'
 
+export const populationSize = 8
+
 function stats() {
   return { wins: 0, shots: 0, hits: 0, hp: 0, area: 0, traveled: 0 }
 }
@@ -75,26 +77,26 @@ function offspring(a, b, random, changeHull) {
 export function evaluateGroup({ pair, seed, roll, hulls = true, group = 0, groups = 1 }) {
   const random = rng(Math.imul(seed, 0xa7015f))
   const pool = [...pair]
-  for (let i = 0; i < 6; i++) {
+  for (let i = 0; i < populationSize - pair.length; i++) {
     const a = pair[i % 2],
       b = pair[1 - (i % 2)]
     pool.push(offspring(a, i < 2 ? a : b, random, hulls && i >= 2))
   }
   // All workers generate the same eight genomes. Only score the assigned ones.
   const scores = []
-  for(let source = group; source < pool.length; source += groups) {
-      const d = pool[source]
-      let score = 0,
-        wins = 0,
-        draws = 0
-      for (const opponent of pair) {
-        const r = trials([d, opponent], 4, seed, roll)
-        const [a, b] = r.data
-        score += 0.5 * ((75 * (a.wins + r.draws * 0.5)) / 4 + (25 * (100 + a.hp - b.hp)) / 200)
-        wins += a.wins
-        draws += r.draws
-      }
-      scores.push({ d, source, score, wins, draws })
+  for (let source = group; source < pool.length; source += groups) {
+    const d = pool[source]
+    let score = 0,
+      wins = 0,
+      draws = 0
+    for (const opponent of pair) {
+      const r = trials([d, opponent], 4, seed, roll)
+      const [a, b] = r.data
+      score += 0.5 * ((75 * (a.wins + r.draws * 0.5)) / 4 + (25 * (100 + a.hp - b.hp)) / 200)
+      wins += a.wins
+      draws += r.draws
+    }
+    scores.push({ d, source, score, wins, draws })
   }
   return scores
 }
